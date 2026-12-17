@@ -1,0 +1,7 @@
+{"info":{"name":"Public API smoke (JSONPlaceholder)","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+"item":[
+{"name":"Get user","request":{"method":"GET","url":"https://jsonplaceholder.typicode.com/users/1"},
+ "event":[{"listen":"test","script":{"exec":["pm.test('200', () => pm.response.to.have.status(200));","pm.test('has email', () => pm.expect(pm.response.json()).to.have.property('email'));"]}}]},
+{"name":"Unknown user","request":{"method":"GET","url":"https://jsonplaceholder.typicode.com/users/9999"},
+ "event":[{"listen":"test","script":{"exec":["pm.test('404', () => pm.response.to.have.status(404));"]}}]}
+]}
